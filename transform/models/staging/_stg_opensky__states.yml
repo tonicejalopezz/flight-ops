@@ -3,7 +3,9 @@ version: 2
 models:
   - name: stg_opensky__states
     description: >
-      One row per aircraft state vector from OpenSky's REST API.
+      One row per aircraft per snapshot of OpenSky's REST API state
+      vectors. A state vector repeats across snapshots when its position 
+      has not updated.
 
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -104,7 +106,7 @@ models:
 
       - name: position_sources
         description: >
-          Origin of this state's position.
+          Position source code of this state's position.
 
       - name: snapshot_time
         description: >
