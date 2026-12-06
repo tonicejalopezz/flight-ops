@@ -4,3 +4,6 @@ packages:
 
   - package: dbt-labs/codegen
     version: 0.14.1
+
+  - package: godatadriven/dbt_date
+    version: 0.21.0

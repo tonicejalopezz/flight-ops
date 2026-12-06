@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: >
+      One row per calendar day (UTC), generated with the dbt_date package.
+
+    columns:
+      - name: date_day
+        description: >
+          Primary key, the calendar date.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: prior_year_date_day
+        description: Same date one year prior.
+
+      - name: prior_year_over_year_date_day
+        description: Same weekday 52 weeks prior.
+
+      - name: prior_date_day
+        description: Previous day.
+
+      - name: next_date_day
+        description: Next day.
+
+      - name: day_of_week
+        description: Day of week number.
+
+      - name: day_of_week_iso
+        description: ISO day of week number (Monday = 1).
+
+      - name: day_of_week_name
+        description: Day of week name.
+
+      - name: day_of_week_name_short
+        description: Short day of week name.
+
+      - name: day_of_month
+        description: Day of month.
+
+      - name: day_of_year
+        description: Day of year.
+
+      - name: week_start_date
+        description: Week start date.
+
+      - name: week_end_date
+        description: Week end date.
+
+      - name: prior_year_week_start_date
+        description: Week start date one year prior.
+
+      - name: prior_year_week_end_date
+        description: Week end date one year prior.
+
+      - name: week_of_year
+        description: Week of year.
+
+      - name: iso_week_start_date
+        description: ISO week start date.
+
+      - name: iso_week_end_date
+        description: ISO week end date.
+
+      - name: prior_year_iso_week_start_date
+        description: ISO week start date one year prior.
+
+      - name: prior_year_iso_week_end_date
+        description: ISO week end date one year prior.
+
+      - name: iso_week_of_year
+        description: ISO week of year.
+
+      - name: iso_year_week
+        description: ISO year and week.
+
+      - name: prior_year_week_of_year
+        description: Week of year one year prior.
+
+      - name: prior_year_iso_week_of_year
+        description: ISO week of year one year prior.
+
+      - name: month_of_year
+        description: Month number.
+
+      - name: month_name
+        description: Month name.
+
+      - name: month_name_short
+        description: Short month name.
+
+      - name: month_start_date
+        description: Month start date.
+
+      - name: month_end_date
+        description: Month end date.
+
+      - name: prior_year_month_start_date
+        description: Month start date one year prior.
+
+      - name: prior_year_month_end_date
+        description: Month end date one year prior.
+
+      - name: quarter_of_year
+        description: Quarter number.
+
+      - name: quarter_start_date
+        description: Quarter start date.
+
+      - name: quarter_end_date
+        description: Quarter end date.
+
+      - name: year_number
+        description: Year.
+
+      - name: year_start_date
+        description: Year start date.
+
+      - name: year_end_date
+        description: Year end date.
