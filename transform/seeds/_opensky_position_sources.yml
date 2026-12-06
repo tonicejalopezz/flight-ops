@@ -1,0 +1,23 @@
+version: 2
+
+seeds:
+  - name: opensky_position_sources
+    description: >
+      One row per decoded position sources with descriptive 
+      context from https://openskynetwork.github.io/opensky-api/rest.html.
+
+    config:
+      meta:
+        last_updated_on: '2026-12-05'
+
+    columns:
+      - name: position_source_code
+        description: Position source code.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: description
+        description: Position source code description.
+        data_tests:
+          - not_null

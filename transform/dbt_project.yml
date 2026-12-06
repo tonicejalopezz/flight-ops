@@ -36,6 +36,10 @@ seeds:
       +column_types:
         weight_class: varchar
 
+    opensky_position_sources:
+      +column_types:
+        position_source_code: integer
+
 models:
   flight_ops:
 
