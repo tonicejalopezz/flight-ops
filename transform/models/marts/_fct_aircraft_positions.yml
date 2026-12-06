@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: fct_aircraft_positions
+    description: >
+      One row per position report of each aircraft, sourced from OpenSky
+      Network state vector snapshots. If a position is repeated across
+      snapshots, only the earliest is kept. Position sources are decoded
+      using https://openskynetwork.github.io/opensky-api/rest.html.
+
+    columns:
+      - name: position_key
+        description: >
+          Primary key, created using a sha256 hash on icao24 and time_position.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: aircraft_key
+        description: >
+          Foreign key to dim_aircraft, created using a sha256 hash on icao24.
+          Dimensional attributes from dim_aircraft don't exist if the aircraft
+          is not in the FAA registry.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_aircraft')
+                field: aircraft_key
+              config:
+                severity: warn
+
+      - name: icao24
+        description: >
+          Unique ICAO 24-bit address of the transponder, as a six-character
+          hexadecimal code.
+        data_tests:
+          - not_null
+
+      - name: callsign
+        description: >
+          Eight character callsign of the vehicle, null if the callsign
+          has not been received.
+
+      - name: time_position
+        description: >
+          UTC timestamp of the position update, unique per aircraft.
+        data_tests:
+          - not_null
+
+      - name: last_contact_at_position
+        description: >
+          UTC timestamp of the last contact with the transponder, from the
+          earliest snapshot that reported this position.
+
+      - name: origin_country
+        description: >
+          Country name inferred from the ICAO 24-bit address.
+
+      - name: longitude
+        description: >
+          WGS-84 longitude in decimal degrees.
+        data_tests:
+          - not_null
+
+      - name: latitude
+        description: >
+          WGS-84 latitude in decimal degrees.
+        data_tests:
+          - not_null
+
+      - name: baro_altitude
+        description: >
+          Barometric altitude in meters, null if not received.
+
+      - name: on_ground
+        description: >
+          True if the position was retrieved from a surface position report,
+          false if not.
+
+      - name: velocity
+        description: >
+          Velocity over ground in m/s, null if not received.
+
+      - name: true_track
+        description: >
+          True track in decimal degrees clockwise from north, null if not received.
+
+      - name: vertical_rate
+        description: >
+          Vertical rate in m/s, a positive value indicates that the aircraft is
+          climbing and a negative value indicates that it is descending, null if
+          not received.
+
+      - name: geo_altitude
+        description: >
+          Geometric altitude in meters, null if not received.
+
+      - name: squawk
+        description: >
+          The transponder code aka squawk, null if not received.
+
+      - name: spi
+        description: >
+          True if flight status indicates special purpose.
+
+      - name: position_source_desc
+        description: >
+          Decoded origin of this state's position.
+
+      - name: snapshot_times
+        description: >
+          List of all snapshot times that reported this position.
